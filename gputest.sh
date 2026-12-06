@@ -2,7 +2,7 @@
 # gputest.sh - menu kiem tra VRAM (Linux). Dat file memtest_vulkan cung thu muc.
 DIR="$(cd "$(dirname "$0")" && pwd)"
 MT="$DIR/memtest_vulkan"
-LOG="$DIR/log"; mkdir -p "$LOG"
+LOG="/tmp/gputest-log"; mkdir -p "$LOG"
 
 gpus() { lspci -nn 2>/dev/null | grep -Ei 'vga compatible|3d controller|display controller'; }
 bar()  { printf '\e[%sm %-58s\e[0m\n' "$1" "$2"; }
