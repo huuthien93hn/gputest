@@ -16,7 +16,7 @@ jobs:
           f=$(find . -type f -name memtest_vulkan | head -1); [ "$f" = ./memtest_vulkan ] || mv "$f" ./memtest_vulkan
           chmod +x memtest_vulkan gputest.sh build-iso.sh
       - name: Build ISO (AMD/Intel)
-        run: ./build-iso.sh
+        run: NVIDIA=1 ./build-iso.sh
       - uses: actions/upload-artifact@v4
         with:
           name: gputest-iso
