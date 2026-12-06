@@ -1,0 +1,23 @@
+name: build-iso
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tai memtest_vulkan
+        run: |
+          apt-get update && apt-get install -y curl xz-utils ca-certificates
+          curl -L -o m.tar.xz https://github.com/GpuZelenograd/memtest_vulkan/releases/download/v0.5.0/memtest_vulkan-v0.5.0_DesktopLinux_X86_64.tar.xz
+          tar -xf m.tar.xz
+          f=$(find . -type f -name memtest_vulkan | head -1); [ "$f" = ./memtest_vulkan ] || mv "$f" ./memtest_vulkan
+          chmod +x memtest_vulkan gputest.sh build-iso.sh
+      - name: Build ISO (AMD/Intel)
+        run: ./build-iso.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gputest-iso
+          path: gputest.iso
